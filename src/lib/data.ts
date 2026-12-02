@@ -29,6 +29,16 @@ export interface TravelLocation {
   coverPoster?: string;
   coverAlignBottom?: boolean; // anchor the cover video to the bottom of the frame
   coverPlayOnce?: boolean; // the cover video plays through once instead of looping
+  films?: LocationFilm[]; // films shown above the photos, each with its frames
+}
+
+export interface LocationFilm {
+  title: string;
+  description: string;
+  video: string;
+  poster: string;
+  aspect: string; // CSS aspect-ratio of the video, e.g. "4/3"
+  frames: string[];
 }
 
 export interface TravelArea {
@@ -112,6 +122,50 @@ export const travelLocations: TravelLocation[] = [
     coverVideoMobile: "/featured/through-my-eyes-card-mobile.mp4",
     coverPoster: "/featured/through-my-eyes-poster.jpg",
     areas: [],
+  },
+  {
+    slug: "singapore",
+    title: "Singapore",
+    coverImage: "/work/travel-destination/singapore/cover.jpg",
+    description: "A city where tradition meets futurism, captured through light, architecture, and the rhythm of everyday life.",
+    // Preview loop is the first 8s of Telok Blangah House
+    coverVideoDesktop: "/featured/telok-blangah-house-card-desktop.mp4",
+    coverVideoMobile: "/featured/telok-blangah-house-card-mobile.mp4",
+    coverPoster: "/featured/telok-blangah-house-card-poster.jpg",
+    // New Singapore films go here, newest first
+    films: [
+      {
+        title: "Telok Blangah House",
+        description:
+          "Telok Blangah House at 52 Telok Blangah Road is a freehold, nine-storey mixed-use building completed in 1983. Not a heritage landmark but a plain block of shops and homes, it carries the story of the HarbourFront and Keppel corridor’s shift from maritime hub to commercial and residential district.",
+        video: "/featured/telok-blangah-house-full.mp4",
+        poster: "/featured/telok-blangah-house-card-poster.jpg",
+        aspect: "4/3",
+        // Named by film timecode, in film order
+        frames: ["05-54-08", "05-58-22", "06-01-07", "06-03-12", "06-05-16", "06-07-23", "06-13-05", "06-21-20", "06-25-01", "06-27-00", "06-31-10"].map(
+          (t) => `/work/singapore/telok-blangah-house/${t}.jpg`,
+        ),
+      },
+    ],
+    areas: [
+      {
+        name: "Photographs",
+        images: [
+          "/work/travel-destination/singapore/1.jpg",
+          "/work/travel-destination/singapore/2.jpg",
+          "/work/travel-destination/singapore/3.jpg",
+          "/work/travel-destination/singapore/4.jpg",
+          "/work/travel-destination/singapore/5.jpg",
+          "/work/travel-destination/singapore/6.jpg",
+          "/work/travel-destination/singapore/7.jpg",
+          "/work/travel-destination/singapore/8.jpg",
+          "/work/travel-destination/singapore/9.jpg",
+          "/work/travel-destination/singapore/10.jpg",
+          "/work/travel-destination/singapore/11.jpg",
+          "/work/travel-destination/singapore/12.jpg",
+        ],
+      },
+    ],
   },
   {
     slug: "chile",
@@ -336,31 +390,6 @@ export const travelLocations: TravelLocation[] = [
           "/work/architecture-interiors/gardiner-museum/6.jpg",
           "/work/architecture-interiors/gardiner-museum/7.jpg",
           "/work/architecture-interiors/gardiner-museum/8.jpg",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "singapore",
-    title: "Singapore",
-    coverImage: "/work/travel-destination/singapore/cover.jpg",
-    description: "A city where tradition meets futurism, captured through light, architecture, and the rhythm of everyday life.",
-    areas: [
-      {
-        name: "Singapore",
-        images: [
-          "/work/travel-destination/singapore/1.jpg",
-          "/work/travel-destination/singapore/2.jpg",
-          "/work/travel-destination/singapore/3.jpg",
-          "/work/travel-destination/singapore/4.jpg",
-          "/work/travel-destination/singapore/5.jpg",
-          "/work/travel-destination/singapore/6.jpg",
-          "/work/travel-destination/singapore/7.jpg",
-          "/work/travel-destination/singapore/8.jpg",
-          "/work/travel-destination/singapore/9.jpg",
-          "/work/travel-destination/singapore/10.jpg",
-          "/work/travel-destination/singapore/11.jpg",
-          "/work/travel-destination/singapore/12.jpg",
         ],
       },
     ],

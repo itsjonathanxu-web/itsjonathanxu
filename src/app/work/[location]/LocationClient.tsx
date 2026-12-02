@@ -547,12 +547,45 @@ export default function LocationClient() {
         </section>
       )}
 
+      {/* ===== FILMS: title, two-line story, video, then its frames ===== */}
+      {location.films?.map((film) => (
+        <section key={film.title} className="bg-black pb-20 md:pb-32">
+          <div className="mx-auto max-w-[1400px] px-6 md:px-20">
+            <ScrollReveal className="mb-8 md:mb-10">
+              <div className="flex items-center gap-6">
+                <h2 className="font-display text-[clamp(24px,4vw,48px)] font-extrabold tracking-[-0.03em] text-white/80">
+                  {film.title}
+                </h2>
+                <div className="h-[1.4px] flex-1 bg-white/45" />
+              </div>
+              <p className="font-albertian mt-6 max-w-2xl text-[clamp(15px,1.6vw,18px)] leading-[1.7] text-white/50">
+                {film.description}
+              </p>
+            </ScrollReveal>
+            <ScrollReveal>
+              <div className="relative mx-auto w-full overflow-hidden rounded-xl bg-black md:w-[80%]" style={{ aspectRatio: film.aspect }}>
+                <video src={film.video} poster={film.poster} className="h-full w-full object-cover" controls playsInline preload="metadata" />
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal className="mb-8 mt-16 md:mb-10 md:mt-24">
+              <p className="font-display text-[11px] font-bold tracking-[0.3em] text-white/40 uppercase">Frames from Film</p>
+            </ScrollReveal>
+            <div className="grid grid-cols-2 gap-x-3 md:grid-cols-3 md:gap-x-4">
+              {film.frames.map((src, i) => (
+                <GalleryImage key={src} src={src} alt={`${film.title} film frame ${i + 1}`} index={i + 10} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+
       {/* ===== AREAS WITH HEADERS + PHOTO GALLERIES ===== */}
       {location.areas.map((area, areaIndex) => (
         <section key={area.name} className={`pb-20 md:pb-32 relative ${areaIndex === 0 && hasHeroBg ? "z-10" : "bg-black"}`}>
           <div className="mx-auto max-w-[1400px] px-6 md:px-20">
             {/* Area Header -only show if more than 1 area */}
-            {location.areas.length > 1 && (
+            {(location.areas.length > 1 || !!location.films?.length) && (
               <ScrollReveal className="mb-10 md:mb-14">
                 <div className="flex items-center gap-6">
                   <h2 className="font-display text-[clamp(24px,4vw,48px)] font-extrabold tracking-[-0.03em] text-white/80">
